@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INFR module</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: header, search+filters, module list, install steps */
+:root{--bg:#f2f6f5;--card:#fff;--ink:#10201d;--mute:#54706a;--line:#d3e0dd;--accent:#00796b;--on:#fff;
+--body:'IBM Plex Sans Arabic',Tahoma,sans-serif;--mono:'IBM Plex Mono',monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1312;--card:#121e1c;--ink:#e4f1ee;--mute:#8fada6;--line:#233532;--accent:#35c2ae;--on:#04201c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1312;--card:#121e1c;--ink:#e4f1ee;--mute:#8fada6;--line:#233532;--accent:#35c2ae;--on:#04201c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body)}
+main{max-width:900px;margin:auto;padding:24px 16px 48px}
+h1{font-size:2rem;margin:0;line-height:1.3}h2{font-size:1.2rem;margin:0}
+p{margin:0}.mute{color:var(--mute)}
+code,.mono{font-family:var(--mono);font-size:.82rem;direction:ltr;unicode-bidi:isolate}
+header{display:grid;gap:8px;padding-bottom:20px;border-bottom:3px solid var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+input{flex:1 1 220px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 16px;text-decoration:none}
+button[aria-pressed="true"],.btn{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#list{display:grid;gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:10px;padding:16px;display:grid;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:.88rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+summary{cursor:pointer;color:var(--accent)}
+section{margin-top:36px}ol{padding-inline-start:20px}
+.note{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.9rem}
+footer{margin-top:32px;color:var(--mute);font-size:.9rem}
+
+html{scroll-behavior:smooth}
+main{max-width:1080px}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:4px 8px}
+header{border:0;border-radius:20px;padding:48px 24px;background:linear-gradient(135deg,#06231f,#00695c);color:#fff;position:relative;overflow:hidden}
+header h1{font-size:clamp(2rem,7vw,3.4rem)}header .mute{color:#c4e7e1;max-width:34em}
+header::after{content:"# su\A # magisk --install-module";white-space:pre;position:absolute;left:20px;bottom:10px;font:.8rem var(--mono);opacity:.35;direction:ltr}
+header .row{margin:12px 0 24px}
+.btn,button{transition:transform .2s,box-shadow .2s;font-weight:500}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0003}
+.btn:active,button:active{transform:scale(.96)}
+.glow{background:#5ff0d8;border-color:#5ff0d8;color:#04201c;border-radius:99px;padding:10px 24px;animation:pulse 2.2s infinite}
+.ghost{background:transparent;color:#fff;border:1px solid #fff8;border-radius:99px;padding:10px 24px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #5ff0d899}70%{box-shadow:0 0 0 12px #5ff0d800}100%{box-shadow:0 0 0 0 #5ff0d800}}
+#list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+article{border-radius:16px;border-inline-start-width:1px;border-top:4px solid var(--accent);align-content:start;transition:transform .25s,box-shadow .25s}
+article:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0002}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(520px,92vw);padding:20px}
+dialog::backdrop{background:#000a}
+section{scroll-margin-top:70px}
+section>details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><strong>INFR module</strong><div class="row"><a href="#mods">الإضافات</a><a href="#install">التثبيت</a><a href="#faq">الأسئلة</a><button id="theme">فاتح / داكن</button></div></nav>
+<main>
+<header>
+  <h1>INFR module</h1>
+  <p class="mute">متجر مجاني لإضافات Magisk لأجهزة أندرويد المزوّدة بالروت. حمّل ملف ZIP وثبّته من تطبيق Magisk.</p>
+  <div class="row"><a class="btn glow" href="#mods">تصفح الإضافات</a><a class="btn ghost" href="#install">طريقة التثبيت</a></div>
+</header>
+<section id="mods"><h2>الإضافات</h2>
+<div class="tools">
+  <input id="q" type="search" placeholder="ابحث عن إضافة" aria-label="ابحث عن إضافة">
+  <div class="row" id="cats"></div>
+</div>
+<div id="list"></div>
+</section>
+<section id="install">
+  <h2>طريقة التثبيت</h2>
+  <ol>
+    <li>خذ نسخة احتياطية من بياناتك.</li>
+    <li>حمّل ملف الإضافة بصيغة ZIP دون فك ضغطه.</li>
+    <li>افتح Magisk ثم «الإضافات» ثم «التثبيت من وحدة التخزين».</li>
+    <li>اختر الملف، وبعد انتهاء التثبيت أعد تشغيل الجهاز.</li>
+  </ol>
+  <p class="mute">تعديل النظام على مسؤوليتك، وتأكد من توافق الإضافة مع جهازك قبل تثبيتها.</p>
+</section>
+<section id="faq"><h2>الأسئلة الشائعة</h2>
+<details><summary>هل أحتاج إلى روت؟</summary><p>نعم، تحتاج إلى جهاز مثبّت عليه Magisk.</p></details>
+<details><summary>الجهاز لا يقلع بعد التثبيت، ماذا أفعل؟</summary><p>جرّب الإقلاع في الوضع الآمن لتعطيل الإضافات، أو احذف مجلد الإضافة من <code>/data/adb/modules</code> عبر الريكفري.</p></details>
+<details><summary>كيف أحدّث إضافة؟</summary><p>حمّل الإصدار الأحدث وثبّته فوق القديم ثم أعد التشغيل.</p></details>
+</section>
+<dialog id="dlg"></dialog>
+<footer>INFR module، جميع الإضافات مجانية.</footer>
+</main>
+<script>
+/* الإضافات تُقرأ من ملف modules.json */
+let MODULES=[],failed=false;
+let cat="الكل";
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+function cats(){
+  $("cats").replaceChildren(...["الكل",...new Set(MODULES.map(m=>m.cat))].map(c=>{
+    const b=el("button",c);b.setAttribute("aria-pressed",c===cat);
+    b.onclick=()=>{cat=c;cats();render()};return b}));
+}
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const found=MODULES.filter(m=>(cat==="الكل"||m.cat===cat)&&(m.name+m.desc).toLowerCase().includes(q));
+  $("list").replaceChildren(...found.map(m=>{
+    const a=el("article"),meta=el("div","","meta");
+    [["الإصدار",m.ver],["أندرويد",m.android],["Magisk",m.magisk],["الحجم",m.size]].forEach(([k,v])=>{
+      const s=el("span",k+": ");s.append(el("span",v,"mono"));meta.append(s)});
+    const row=el("div","","row");
+    const more=el("button","التفاصيل");more.onclick=()=>open_(m,meta.cloneNode(true));
+    if(m.url){const l=el("a","تحميل مجاني","btn");l.href=m.url;l.target="_blank";l.rel="noopener";row.append(l)}
+    else row.append(el("span","رابط التحميل لم يُضف بعد","mute"));
+    row.append(more);a.append(el("span",m.cat,"mute"),el("h2",m.name),el("p",m.desc),meta,row);return a}));
+  if(!found.length)$("list").append(el("p",failed?"تعذر تحميل قائمة الإضافات. حدّث الصفحة وحاول مرة أخرى.":MODULES.length?"لا توجد إضافة بهذا البحث. جرّب كلمة أخرى أو اختر «الكل».":"قريباً: سنرفع أول الإضافات هنا.","mute"));
+}
+function open_(m,meta){
+  const x=el("button","إغلاق");x.onclick=()=>$("dlg").close();
+  $("dlg").replaceChildren(el("h2",m.name),el("p",m.desc),meta,el("h3","سجل التغييرات"),el("p",m.log),x);
+  $("dlg").showModal();
+}
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("q").oninput=render;
+fetch("modules.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{MODULES=d}).catch(()=>{failed=true}).finally(()=>{cats();render()});
+</script>
+</body>
+</html>
