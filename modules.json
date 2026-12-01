@@ -1,2 +1,13 @@
-[]
-
+[
+  {
+    "name": "INFR BOOST",
+    "cat": "الأداء",
+    "ver": "v3.0-beta",
+    "android": "غير محدد",
+    "magisk": "غير محدد",
+    "size": "غير محدد",
+    "desc": "إضافة INFR BOOST (نسخة تجريبية).",
+    "log": "الإصدار v3.0-beta",
+    "url": "INFR_BOOST-v3.0-beta.zip"
+  }
+]
